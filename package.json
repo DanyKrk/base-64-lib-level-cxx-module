@@ -104,7 +104,7 @@
     ]
   },
   "codegenConfig": {
-    "name": "QuickBase64MvpSpec",
+    "name": "QuickBase64Spec",
     "type": "modules",
     "jsSrcsDir": "src",
     "outputDir": {
@@ -112,7 +112,7 @@
       "android": "android/generated"
     },
     "android": {
-      "javaPackageName": "com.quickbase64mvp"
+      "javaPackageName": "com.quickbase64"
     },
     "includesGeneratedCode": true
   },

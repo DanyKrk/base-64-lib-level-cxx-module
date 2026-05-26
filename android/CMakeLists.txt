@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 3.4.1)
-project(QuickBase64Mvp)
+project(QuickBase64)
 
 set (CMAKE_VERBOSE_MAKEFILE ON)
 
 add_library(
     react-native-quick-base64-mvp    STATIC
-    ../cpp/QuickBase64MvpImpl.cpp
+    ../cpp/QuickBase64Impl.cpp
 )
 
 set_target_properties(
@@ -23,5 +23,5 @@ target_include_directories(
 target_link_libraries(
     react-native-quick-base64-mvp    jsi
     reactnative
-    react_codegen_QuickBase64MvpSpec
+    react_codegen_QuickBase64Spec
 )
