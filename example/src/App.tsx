@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import {
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -8,6 +7,10 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+} from 'react-native-safe-area-context';
 import { decode, encode } from 'react-native-quick-base64-mvp';
 
 const FIXTURE_INPUT = 'hello';
@@ -54,48 +57,50 @@ export default function App() {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.title}>QuickBase64 MVP</Text>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.safe}>
+        <ScrollView contentContainerStyle={styles.container}>
+          <Text style={styles.title}>QuickBase64 MVP</Text>
 
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>Round-trip fixture</Text>
-          <Text style={styles.mono}>{fixtureResult}</Text>
-        </View>
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>Round-trip fixture</Text>
+            <Text style={styles.mono}>{fixtureResult}</Text>
+          </View>
 
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>encode(utf-8 → base64)</Text>
-          <TextInput
-            style={styles.input}
-            value={encodeIn}
-            onChangeText={setEncodeIn}
-            autoCapitalize="none"
-            autoCorrect={false}
-            placeholder="enter text to encode"
-          />
-          <TouchableOpacity style={styles.button} onPress={handleEncode}>
-            <Text style={styles.buttonText}>Encode</Text>
-          </TouchableOpacity>
-          <Text style={styles.mono}>{encodeOut}</Text>
-        </View>
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>encode(utf-8 → base64)</Text>
+            <TextInput
+              style={styles.input}
+              value={encodeIn}
+              onChangeText={setEncodeIn}
+              autoCapitalize="none"
+              autoCorrect={false}
+              placeholder="enter text to encode"
+            />
+            <TouchableOpacity style={styles.button} onPress={handleEncode}>
+              <Text style={styles.buttonText}>Encode</Text>
+            </TouchableOpacity>
+            <Text style={styles.mono}>{encodeOut}</Text>
+          </View>
 
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>decode(base64 → utf-8)</Text>
-          <TextInput
-            style={styles.input}
-            value={decodeIn}
-            onChangeText={setDecodeIn}
-            autoCapitalize="none"
-            autoCorrect={false}
-            placeholder="enter base64 to decode"
-          />
-          <TouchableOpacity style={styles.button} onPress={handleDecode}>
-            <Text style={styles.buttonText}>Decode</Text>
-          </TouchableOpacity>
-          <Text style={styles.mono}>{decodeOut}</Text>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>decode(base64 → utf-8)</Text>
+            <TextInput
+              style={styles.input}
+              value={decodeIn}
+              onChangeText={setDecodeIn}
+              autoCapitalize="none"
+              autoCorrect={false}
+              placeholder="enter base64 to decode"
+            />
+            <TouchableOpacity style={styles.button} onPress={handleDecode}>
+              <Text style={styles.buttonText}>Decode</Text>
+            </TouchableOpacity>
+            <Text style={styles.mono}>{decodeOut}</Text>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
