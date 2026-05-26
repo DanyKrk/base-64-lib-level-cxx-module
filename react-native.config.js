@@ -8,7 +8,7 @@ module.exports = {
         cmakeListsPath: 'generated/jni/CMakeLists.txt',
         cxxModuleCMakeListsModuleName: 'react-native-quick-base64-mvp',
         cxxModuleCMakeListsPath: 'CMakeLists.txt',
-        cxxModuleHeaderName: 'QuickBase64MvpImpl',
+        cxxModuleHeaderName: 'QuickBase64Impl',
       },
     },
   },
