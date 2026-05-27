@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -13,28 +13,7 @@ import {
 } from 'react-native-safe-area-context';
 import { decode, encode } from 'react-native-quick-base64-mvp';
 
-const FIXTURE_INPUT = 'hello';
-const FIXTURE_EXPECTED = 'aGVsbG8=';
-
-function runFixture(): string {
-  try {
-    const encoded = encode(FIXTURE_INPUT);
-    const decoded = decode(encoded);
-    const encodedOk =
-      encoded === FIXTURE_EXPECTED ? 'OK' : `FAIL (got ${encoded})`;
-    const decodedOk =
-      decoded === FIXTURE_INPUT ? 'OK' : `FAIL (got ${decoded})`;
-    return (
-      `encode("${FIXTURE_INPUT}") -> "${encoded}" [${encodedOk}]\n` +
-      `decode("${encoded}") -> "${decoded}" [${decodedOk}]`
-    );
-  } catch (e) {
-    return `Fixture threw: ${(e as Error).message}`;
-  }
-}
-
 export default function App() {
-  const fixtureResult = useMemo(runFixture, []);
   const [encodeIn, setEncodeIn] = useState('hello world');
   const [encodeOut, setEncodeOut] = useState('');
   const [decodeIn, setDecodeIn] = useState('aGVsbG8gd29ybGQ=');
@@ -61,11 +40,6 @@ export default function App() {
       <SafeAreaView style={styles.safe}>
         <ScrollView contentContainerStyle={styles.container}>
           <Text style={styles.title}>QuickBase64 MVP</Text>
-
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Round-trip fixture</Text>
-            <Text style={styles.mono}>{fixtureResult}</Text>
-          </View>
 
           <View style={styles.card}>
             <Text style={styles.cardTitle}>encode(utf-8 → base64)</Text>
